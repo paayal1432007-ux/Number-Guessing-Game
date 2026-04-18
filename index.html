@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess My Number</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+
+    /* night sky image + dark fade */
+    background-image: url("sky.jpg");
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0,0,0,0.6);
+    
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Bradley Hand", "Comic Sans MS", cursive;
+    color: white;
+}
+
+/* heading */
+h1 {
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px white;
+}
+
+/* moon input */
+input {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: none;
+
+    text-align: center;
+    font-size: 20px;
+
+    background: radial-gradient(circle, #f5f5f5, #ccc);
+    box-shadow: 0 0 20px white;
+
+    outline: none;
+}
+
+/* submit button */
+button {
+    margin: 20px auto;
+    padding: 12px 35px;
+
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    border-radius: 8px;
+    display: block;
+
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 20px white;
+}
+
+/* meteor popup */
+#popup {
+    position: absolute;
+    top: 20%;
+    padding: 15px 25px;
+
+    background: rgba(255,255,255,0.9);
+    color: black;
+
+    border-radius: 10px;
+    display: none;
+    font-weight: bold;
+
+    box-shadow: 0 0 20px white;
+
+    animation: fall 0.8s ease;
+}
+
+/* falling effect */
+@keyframes fall {
+    from {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Can you guess my number?...</h1>
+
+<input type="number" id="guess" placeholder="Your Guess">
+
+<button onclick="checkGuess()">Submit</button>
+
+<div id="popup"></div>
+
+<script>
+let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+function showPopup(message) {
+    let popup = document.getElementById("popup");
+    popup.innerHTML = message;
+    popup.style.display = "block";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 2500);
+}
+
+function checkGuess() {
+    let guess = document.getElementById("guess").value;
+
+    if (guess == randomNumber) {
+        showPopup("✨ Our numbers show a great chemistry!");
+    } 
+    else if (guess < randomNumber) {
+        showPopup("🌙 Try a number higher like your spirit!");
+    } 
+    else {
+        showPopup("☄️ Sometimes being low helps!");
+    }
+}
+</script>
+
+</body>
+</html>
